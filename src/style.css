@@ -1,0 +1,183 @@
+:root {
+  --cell: 50px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding-bottom: 40px;
+  color: #e6eefc;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% -10%,
+      rgba(200, 16, 30, 0.55),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 50% 120%,
+      rgba(120, 0, 10, 0.7),
+      transparent 60%
+    ),
+    linear-gradient(#1a0004, #060001);
+  background-attachment: fixed;
+  font-family: "Special Elite", monospace;
+}
+h1 {
+  margin: 12px 0 0;
+  font:
+    400 64px "Bebas Neue",
+    sans-serif;
+  letter-spacing: 2px;
+  background: linear-gradient(#f4f8fb, #7d8b96 50%, #c9d3da);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h2 {
+  margin: 0 0 8px;
+  font:
+    400 30px "Bebas Neue",
+    sans-serif;
+  letter-spacing: 1px;
+}
+#status {
+  max-width: 840px;
+  margin: 24px auto 40px;
+  padding: 18px;
+  font-size: 20px;
+  border: 1px solid #888;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #444, #222);
+}
+#mute {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 8px 14px;
+  color: #9ec5e8;
+  font-family: inherit;
+  background: transparent;
+  border: 1px solid #2a5a86;
+  border-radius: 999px;
+  cursor: pointer;
+}
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 100px;
+}
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, var(--cell));
+  width: calc(var(--cell) * 10);
+}
+.cell {
+  position: relative;
+  z-index: 1;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+button.cell {
+  cursor: crosshair;
+}
+button.cell:hover:not(:disabled) {
+  background: rgba(127, 208, 238, 0.25);
+}
+.cell.miss::after {
+  content: "";
+  position: absolute;
+  inset: 40%;
+  border-radius: 50%;
+  background: #e6eefc;
+  animation: pop 0.25s;
+}
+.cell.hit::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(#fff2a8, #ff7a1a 45%, #c1121f 75%);
+  animation: pop 0.3s;
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.ships {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.ship {
+  position: absolute;
+  left: calc(var(--c) * var(--cell));
+  top: calc(var(--r) * var(--cell));
+  width: calc(var(--w) * var(--cell));
+  height: calc(var(--h) * var(--cell));
+  background: #7fd0ee;
+  clip-path: polygon(
+    2% 70%,
+    28% 70%,
+    33% 48%,
+    48% 48%,
+    52% 32%,
+    62% 32%,
+    66% 48%,
+    76% 48%,
+    80% 70%,
+    98% 70%,
+    88% 92%,
+    10% 92%
+  );
+}
+.ship.v {
+  clip-path: polygon(
+    30% 2%,
+    30% 28%,
+    52% 33%,
+    52% 48%,
+    68% 52%,
+    68% 62%,
+    52% 66%,
+    52% 76%,
+    30% 80%,
+    30% 98%,
+    8% 88%,
+    8% 10%
+  );
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(90, 0, 8, 0.85) 100%
+  );
+  animation: heartbeat 3s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
