@@ -1,0 +1,47 @@
+
+/* --- ship placement + game flow --- */
+#setup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: -16px 0 28px;
+}
+#setup[hidden] {
+  display: none;
+}
+#fleet {
+  display: flex;
+  gap: 8px;
+}
+#setup button,
+#restart {
+  padding: 8px 14px;
+  color: #e6eefc;
+  font-family: inherit;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #8a1c24;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#setup .pick.on {
+  background: #8a1c24;
+}
+#restart {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+}
+.placing .cell {
+  cursor: crosshair;
+}
+.cell.preview {
+  background: rgba(127, 208, 238, 0.45);
+}
+.cell.bad {
+  background: rgba(255, 60, 60, 0.5);
+}
+.locked {
+  opacity: 0.35;
+  pointer-events: none;
+}

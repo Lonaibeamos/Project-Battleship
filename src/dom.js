@@ -51,3 +51,33 @@ export function renderBoard(board, container, showShips) {
     }
   }
 }
+
+// One button per ship still to place, e.g. "■■■■■" for the size-5 ship.
+export function renderFleet(sizes, selected, onPick) {
+  const box = document.getElementById("fleet");
+  box.innerHTML = "";
+  sizes.forEach((size, i) => {
+    const button = document.createElement("button");
+    button.textContent = "■".repeat(size);
+    button.className = i === selected ? "pick on" : "pick";
+    button.addEventListener("click", () => onPick(i));
+    box.appendChild(button);
+  });
+}
+
+export function clearPreview(container) {
+  container
+    .querySelectorAll(".preview, .bad")
+    .forEach((cell) => cell.classList.remove("preview", "bad"));
+}
+
+// Highlights the squares a ship would cover: blue if it fits, red if not.
+export function showPreview(container, squares, fits) {
+  clearPreview(container);
+  for (const square of squares) {
+    const [row, col] = square.split(",");
+    container
+      .querySelector(`[data-row="${row}"][data-col="${col}"]`)
+      ?.classList.add(fits ? "preview" : "bad");
+  }
+}
